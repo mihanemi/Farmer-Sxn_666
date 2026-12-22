@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "pvfarm",
+  "version": "${version}",
+  "name": "PV Farm",
+  "description": "Mod propio: detecta inventario lleno y, si lo activas, llena los PV. Fase 1: panel y detección.",
+  "authors": ["Kevin"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.kevin.pvfarm.PvFarmClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
