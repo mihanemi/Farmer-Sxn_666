@@ -37,8 +37,14 @@ public class PanelScreen extends Screen {
 			Config.save();
 		}).dimensions(x, y + 52, 200, 20).build());
 
+		this.addDrawableChild(ButtonWidget.builder(Text.literal("Autorreconexión: " + sn(Config.autoReconectar)), b -> {
+			Config.autoReconectar = !Config.autoReconectar;
+			b.setMessage(Text.literal("Autorreconexión: " + sn(Config.autoReconectar)));
+			Config.save();
+		}).dimensions(x, y + 78, 200, 20).build());
+
 		this.addDrawableChild(ButtonWidget.builder(Text.literal("Cerrar"), b -> this.close())
-			.dimensions(x, y + 84, 200, 20).build());
+			.dimensions(x, y + 110, 200, 20).build());
 	}
 
 	@Override

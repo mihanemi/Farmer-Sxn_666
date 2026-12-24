@@ -19,6 +19,8 @@ public class PvFarmClient implements ClientModInitializer {
 	private final HoldUseController holdUse = new HoldUseController();
 	private final PvVaciar pvVaciar = new PvVaciar();
 
+	private final Reconexion reconexion = new Reconexion();
+
 	@Override
 	public void onInitializeClient() {
 		Config.load();
@@ -50,5 +52,6 @@ public class PvFarmClient implements ClientModInitializer {
 		}
 
 		pvVaciar.alTick(mc);
+		reconexion.alTick(mc);
 	}
 }

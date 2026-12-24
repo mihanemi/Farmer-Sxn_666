@@ -21,7 +21,11 @@ public final class Config {
 	/** Mantiene el clic derecho pulsado, incluso con el chat abierto. */
 	public static boolean mantenerClicDerecho = false;
 
+	/** Volver a entrar solo a BlurKit. */
+	public static boolean autoReconectar = false;
+
 	private static final class Data {
+		boolean autoReconectar;
 		boolean vaciarInv;
 		int pvActual = 1;
 		boolean mantenerClicDerecho;
@@ -35,6 +39,7 @@ public final class Config {
 					vaciarInv = d.vaciarInv;
 					pvActual = Math.max(1, Math.min(TOTAL_PVS + 1, d.pvActual));
 					mantenerClicDerecho = d.mantenerClicDerecho;
+					autoReconectar = d.autoReconectar;
 				}
 			}
 		} catch (Exception e) {
@@ -48,6 +53,7 @@ public final class Config {
 			d.vaciarInv = vaciarInv;
 			d.pvActual = pvActual;
 			d.mantenerClicDerecho = mantenerClicDerecho;
+			d.autoReconectar = autoReconectar;
 			Files.writeString(FILE, GSON.toJson(d));
 		} catch (Exception e) {
 			System.err.println("[PV Farm] No se pudo guardar la configuración: " + e);

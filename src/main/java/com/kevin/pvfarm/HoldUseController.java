@@ -16,7 +16,8 @@ public final class HoldUseController {
 
 	/** Llamar al INICIO de cada tick del cliente. */
 	public void alInicioDelTick(MinecraftClient mc) {
-		boolean quiere = Config.mantenerClicDerecho && mc.player != null && mc.world != null;
+		boolean quiere = Config.mantenerClicDerecho && mc.player != null && mc.world != null
+			&& !(Config.autoReconectar && Reconexion.enLobby(mc));
 		Screen pantalla = mc.currentScreen;
 		boolean pantallaPermitida = pantalla == null || pantalla instanceof ChatScreen;
 
