@@ -24,7 +24,11 @@ public final class Config {
 	/** Volver a entrar solo a BlurKit. */
 	public static boolean autoReconectar = false;
 
+	/** La tecla L ya se asignó a CurvedNav (solo se hace una vez). */
+	public static boolean teclaLPuesta = false;
+
 	private static final class Data {
+		boolean teclaLPuesta;
 		boolean autoReconectar;
 		boolean vaciarInv;
 		int pvActual = 1;
@@ -40,6 +44,7 @@ public final class Config {
 					pvActual = Math.max(1, Math.min(TOTAL_PVS + 1, d.pvActual));
 					mantenerClicDerecho = d.mantenerClicDerecho;
 					autoReconectar = d.autoReconectar;
+					teclaLPuesta = d.teclaLPuesta;
 				}
 			}
 		} catch (Exception e) {
@@ -54,6 +59,7 @@ public final class Config {
 			d.pvActual = pvActual;
 			d.mantenerClicDerecho = mantenerClicDerecho;
 			d.autoReconectar = autoReconectar;
+			d.teclaLPuesta = teclaLPuesta;
 			Files.writeString(FILE, GSON.toJson(d));
 		} catch (Exception e) {
 			System.err.println("[PV Farm] No se pudo guardar la configuración: " + e);

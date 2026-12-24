@@ -51,7 +51,23 @@ public class PvFarmClient implements ClientModInitializer {
 			}
 		}
 
+		if (!Config.teclaLPuesta) ponerTeclaL(mc);
 		pvVaciar.alTick(mc);
 		reconexion.alTick(mc);
+	}
+
+	/** Asigna L al panel de CurvedNav y la quita de Logros para que no choquen. */
+	private void ponerTeclaL(MinecraftClient mc) {
+		for (KeyBinding tecla : mc.options.allKeys) {
+			if (tecla.getId().equals("key.curvednav.open_panel")) {
+				mc.options.advancementsKey.setBoundKey(InputUtil.UNKNOWN_KEY);
+				tecla.setBoundKey(InputUtil.Type.KEYSYM.createFromCode(GLFW.GLFW_KEY_L));
+				KeyBinding.updateKeysByCode();
+				mc.options.write();
+				Config.teclaLPuesta = true;
+				Config.save();
+				return;
+			}
+		}
 	}
 }
