@@ -3,7 +3,7 @@
 Mod de Fabric para Minecraft 1.21.11, hecho desde cero.
 
 **Qué hace ahora**
-- Tecla **N**: abre un panel con la casilla **Llenar PVs: Sí / No** (se guarda en `config/pvfarm.json`).
+- Tecla **J**: panel con **Vaciar inv. farmeo**, **Reiniciar PV** y **Mantener clic**.
 - Avisa en pantalla cuando el inventario se llena.
 - Tecla **K**: activa o desactiva **Mantener clic derecho**, que sigue pulsado aunque abras el chat (también hay botón en el panel).
 

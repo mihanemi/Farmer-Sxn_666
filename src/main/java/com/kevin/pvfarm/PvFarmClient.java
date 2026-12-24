@@ -17,7 +17,7 @@ public class PvFarmClient implements ClientModInitializer {
 	private static KeyBinding openPanel;
 	private static KeyBinding toggleHoldUse;
 	private final HoldUseController holdUse = new HoldUseController();
-	private boolean estabaLleno = false;
+	private final PvVaciar pvVaciar = new PvVaciar();
 
 	@Override
 	public void onInitializeClient() {
@@ -25,7 +25,7 @@ public class PvFarmClient implements ClientModInitializer {
 
 		KeyBinding.Category categoria = KeyBinding.Category.create(Identifier.of(MOD_ID, "main"));
 		openPanel = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-			"key.pvfarm.open_panel", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_N, categoria));
+			"key.pvfarm.open_panel", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_J, categoria));
 
 		toggleHoldUse = KeyBindingHelper.registerKeyBinding(new KeyBinding(
 			"key.pvfarm.toggle_hold_use", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_K, categoria));
@@ -49,19 +49,6 @@ public class PvFarmClient implements ClientModInitializer {
 			}
 		}
 
-		ClientPlayerEntity jugador = mc.player;
-		if (jugador == null) {
-			estabaLleno = false;
-			return;
-		}
-
-		// Inventario lleno = ya no queda ningún espacio libre
-		boolean lleno = jugador.getInventory().getEmptySlot() == -1;
-		if (lleno && !estabaLleno) {
-			String extra = Config.llenarPvs ? " | Llenar PVs: SÍ (fase 2 pendiente)" : " | Llenar PVs: NO";
-			jugador.sendMessage(Text.literal("[PV Farm] Inventario lleno" + extra), true);
-			// FASE 2: aquí se esperará 1 segundo, se detendrá el farmeo y se ejecutará /pv 1..N
-		}
-		estabaLleno = lleno;
+		pvVaciar.alTick(mc);
 	}
 }

@@ -4,42 +4,41 @@ import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.text.Text;
 
-/** Panel que se abre con la tecla N. */
+/** Panel de PV Farm (tecla J). */
 public class PanelScreen extends Screen {
-	private ButtonWidget botonLlenar;
-
 	public PanelScreen() {
 		super(Text.literal("PV Farm"));
 	}
 
-	private Text textoMantener() {
-		return Text.literal("Mantener clic derecho: " + (Config.mantenerClicDerecho ? "Sí" : "No"));
-	}
-
-	private Text textoLlenar() {
-		return Text.literal("Llenar PVs: " + (Config.llenarPvs ? "Sí" : "No"));
+	private static String sn(boolean v) {
+		return v ? "Sí" : "No";
 	}
 
 	@Override
 	protected void init() {
 		int x = this.width / 2 - 100;
-		int y = this.height / 2 - 20;
+		int y = Math.max(10, this.height / 2 - 52);
 
-		botonLlenar = ButtonWidget.builder(textoLlenar(), b -> {
-			Config.llenarPvs = !Config.llenarPvs;
-			b.setMessage(textoLlenar());
+		this.addDrawableChild(ButtonWidget.builder(Text.literal("Vaciar inv. farmeo: " + sn(Config.vaciarInv)), b -> {
+			Config.vaciarInv = !Config.vaciarInv;
+			b.setMessage(Text.literal("Vaciar inv. farmeo: " + sn(Config.vaciarInv)));
 			Config.save();
-		}).dimensions(x, y, 200, 20).build();
-		this.addDrawableChild(botonLlenar);
+		}).dimensions(x, y, 200, 20).build());
 
-		this.addDrawableChild(ButtonWidget.builder(textoMantener(), b -> {
+		this.addDrawableChild(ButtonWidget.builder(Text.literal("Reiniciar PV (1-" + Config.TOTAL_PVS + ")  ·  ahora: /pv " + Math.min(Config.pvActual, Config.TOTAL_PVS)), b -> {
+			Config.pvActual = 1;
+			b.setMessage(Text.literal("Reiniciar PV (1-" + Config.TOTAL_PVS + ")  ·  ahora: /pv 1"));
+			Config.save();
+		}).dimensions(x, y + 26, 200, 20).build());
+
+		this.addDrawableChild(ButtonWidget.builder(Text.literal("Mantener clic: " + sn(Config.mantenerClicDerecho)), b -> {
 			Config.mantenerClicDerecho = !Config.mantenerClicDerecho;
-			b.setMessage(textoMantener());
+			b.setMessage(Text.literal("Mantener clic: " + sn(Config.mantenerClicDerecho)));
 			Config.save();
-		}).dimensions(x, y + 28, 200, 20).build());
+		}).dimensions(x, y + 52, 200, 20).build());
 
 		this.addDrawableChild(ButtonWidget.builder(Text.literal("Cerrar"), b -> this.close())
-			.dimensions(x, y + 56, 200, 20).build());
+			.dimensions(x, y + 84, 200, 20).build());
 	}
 
 	@Override

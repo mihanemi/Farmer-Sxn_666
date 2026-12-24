@@ -12,16 +12,18 @@ public final class Config {
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 	private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("pvfarm.json");
 
-	/** Casilla "Llenar PVs": Sí / No */
-	public static boolean llenarPvs = false;
-	/** Cantidad de PVs a llenar (de /pv 1 a /pv N). Lo usará la fase 2. */
-	public static int totalPvs = 20;
+	public static final int TOTAL_PVS = 20;
+
+	/** "Vaciar inv. farmeo": Sí / No */
+	public static boolean vaciarInv = false;
+	/** PV donde se sigue guardando (el primero que aún tiene espacio). */
+	public static int pvActual = 1;
 	/** Mantiene el clic derecho pulsado, incluso con el chat abierto. */
 	public static boolean mantenerClicDerecho = false;
 
 	private static final class Data {
-		boolean llenarPvs;
-		int totalPvs = 20;
+		boolean vaciarInv;
+		int pvActual = 1;
 		boolean mantenerClicDerecho;
 	}
 
@@ -30,8 +32,8 @@ public final class Config {
 			if (Files.exists(FILE)) {
 				Data d = GSON.fromJson(Files.readString(FILE), Data.class);
 				if (d != null) {
-					llenarPvs = d.llenarPvs;
-					totalPvs = Math.max(1, Math.min(30, d.totalPvs));
+					vaciarInv = d.vaciarInv;
+					pvActual = Math.max(1, Math.min(TOTAL_PVS + 1, d.pvActual));
 					mantenerClicDerecho = d.mantenerClicDerecho;
 				}
 			}
@@ -43,8 +45,8 @@ public final class Config {
 	public static void save() {
 		try {
 			Data d = new Data();
-			d.llenarPvs = llenarPvs;
-			d.totalPvs = totalPvs;
+			d.vaciarInv = vaciarInv;
+			d.pvActual = pvActual;
 			d.mantenerClicDerecho = mantenerClicDerecho;
 			Files.writeString(FILE, GSON.toJson(d));
 		} catch (Exception e) {
